@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - WasteWise</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Material Symbols -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+  <style>
+    :root {
+      --primary: #10b981;
+      /* Emerald green */
+      --primary-dark: #059669;
+      --secondary: #3b82f6;
+      /* Blue */
+      --danger: #ef4444;
+      /* Red */
+      --bg-color: #f8fafc;
+      /* Slate 50 */
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Modern Login Box */
+    #login {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #e0f2fe 0%, #f8fafc 100%);
+    }
+
+    .login-card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 400px;
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      text-align: center;
+    }
+
+    .brand-icon {
+      background: linear-gradient(135deg, var(--primary), #34d399);
+      color: white;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+      margin: 0 auto 16px auto;
+    }
+
+    .brand-icon span {
+      font-size: 36px;
+    }
+
+    .login-card h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #1e293b;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 20px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 14px 14px 14px 44px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #1e293b;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    select {
+      padding: 14px;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+    }
+
+    input:focus,
+    select:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      box-shadow: none;
+    }
+
+    .btn-danger:hover {
+      background: #fef2f2;
+      color: #dc2626;
+      box-shadow: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      box-shadow: none;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 0.9rem;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    /* Dashboard Layout */
+    #dashboard {
+      display: none;
+    }
+
+    .topbar {
+      background: white;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .page-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e293b;
+      letter-spacing: -0.02em;
+    }
+
+    .page-title .material-symbols-outlined {
+      background: linear-gradient(135deg, var(--primary), #34d399);
+      color: white;
+      padding: 8px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--danger);
+      background: #fef2f2;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: #fee2e2;
+    }
+
+    .dashboard-container {
+      padding: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 32px;
+    }
+
+    @media (max-width: 1100px) {
+      .dashboard-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-color);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card h2 .material-symbols-outlined {
+      color: var(--secondary);
+    }
+
+    .request-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        overflow-y: auto;
+        max-height: 500px;
+    }
+
+    .request-item {
+        background: #f8fafc;
+        padding: 20px;
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        font-size: 0.95rem;
+        transition: all 0.2s;
+    }
+
+    .request-item:hover {
+        border-color: var(--primary);
+        transform: translateY(-2px);
+    }
+
+    .request-item-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+    }
+
+    .request-item-header .name {
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .request-item-header .amount {
+        color: var(--primary-dark);
+        font-weight: 700;
+    }
+
+    .request-item-details {
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-row {
+      margin-bottom: 16px;
+    }
+
+    .form-row label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    #result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      font-weight: 500;
+      display: none;
+    }
+
+    #result.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    #result.info {
+      display: block;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Login Section -->
+  <div id="login">
+    <div class="login-card">
+      <div class="brand-icon">
+        <span class="material-symbols-outlined">admin_panel_settings</span>
+      </div>
+      <h2>Admin Login</h2>
+
+      <div class="input-group">
+        <label>Email Address</label>
+        <div class="input-wrapper">
+          <span class="material-symbols-outlined">mail</span>
+          <input type="email" id="email" placeholder="admin@gmail.com">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <div class="input-wrapper">
+          <span class="material-symbols-outlined">lock</span>
+          <input type="password" id="password" placeholder="••••••••">
+        </div>
+      </div>
+
+      <button class="btn" onclick="login()">
+        <span class="material-symbols-outlined">login</span>
+        Login
+      </button>
+      <p id="error" class="error"></p>
+    </div>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div id="dashboard">
+    <div class="topbar">
+      <div class="page-title">
+        <span class="material-symbols-outlined">dashboard</span>
+        Admin Dashboard
+      </div>
+      <button class="logout-btn" onclick="logout()">
+        <span class="material-symbols-outlined">logout</span>
+        Logout
+      </button>
+    </div>
+
+    <div class="dashboard-container">
+
+      <!-- Recent Requests Card -->
+      <div class="card">
+        <h2>
+          <span class="material-symbols-outlined">assignment</span>
+          Recent Pickup Requests
+        </h2>
+        <div id="requestList" class="request-list">
+          <p style="text-align: center; color: var(--text-muted);">No requests yet</p>
+        </div>
+      </div>
+
+      <!-- Assign Pickup Card -->
+      <div class="card">
+        <h2>
+          <span class="material-symbols-outlined">local_shipping</span>
+          Assign Truck Pickup
+        </h2>
+
+        <div class="form-row">
+          <label>Area:</label>
+          <select id="area">
+            <option value="Doddanagamangala">Doddanagamangala</option>
+            <option value="Hosa road">Hosa road</option>
+            <option value="Ecity Phase 1">Ecity Phase 1</option>
+            <option value="Ecity Phase 2">Ecity Phase 2</option>
+            <option value="Chikkanagamangala">Chikkanagamangala</option>
+            <option value="Thogur">Thogur</option>
+            <option value="Neeladri">Neeladri</option>
+            <option value="Lavakusha">Lavakusha</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Assign Driver & Truck:</label>
+          <select id="truck">
+            <option value="">-- Select Driver --</option>
+            <option value="KA-01-AB-1234">Ramesh Kumar (KA-01-AB-1234)</option>
+            <option value="KA-05-XY-9876">Suresh Singh (KA-05-XY-9876)</option>
+            <option value="KA-03-MN-4567">Prakash Raj (KA-03-MN-4567)</option>
+            <option value="KA-02-PQ-3456">Anil Sharma (KA-02-PQ-3456)</option>
+            <option value="KA-04-RS-7890">Raju Bhai (KA-04-RS-7890)</option>
+            <option value="KA-51-CD-2345">Manoj Gowda (KA-51-CD-2345)</option>
+            <option value="KA-53-EF-6789">Vikram Patil (KA-53-EF-6789)</option>
+            <option value="KA-01-GH-1122">Ganesh M (KA-01-GH-1122)</option>
+            <option value="KA-05-JK-3344">Karthik N (KA-05-JK-3344)</option>
+            <option value="KA-03-LM-5566">Shivaji R (KA-03-LM-5566)</option>
+          </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label>Date:</label>
+            <input type="date" id="date">
+          </div>
+          <div class="form-row">
+            <label>Time:</label>
+            <input type="time" id="time">
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn" onclick="assignPickup()">
+            <span class="material-symbols-outlined">task_alt</span>
+            Assign Pickup
+          </button>
+          <button class="btn btn-outline" onclick="clearSchedule()">
+            <span class="material-symbols-outlined">delete_sweep</span>
+            Clear Old
+          </button>
+        </div>
+
+        <div id="result"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    async function loadRequests() {
+      const apiUrl = "http://" + window.location.hostname + ":5000/api/pickups";
+      const requestList = document.getElementById("requestList");
+
+      try {
+        const res = await fetch(apiUrl);
+        if (res.ok) {
+          const pickups = await res.json();
+          if (pickups && pickups.length > 0) {
+            requestList.innerHTML = "";
+            pickups.forEach(req => {
+                const item = document.createElement("div");
+                item.className = "request-item";
+                item.innerHTML = `
+                    <div class="request-item-header">
+                        <span class="name">${req.name}</span>
+                        <span class="amount">₹${req.price}</span>
+                    </div>
+                    <div class="request-item-details">
+                        📍 <strong>Address:</strong> ${req.address} (${req.area})<br>
+                        ♻️ <strong>Waste:</strong> ${req.wasteType} (${req.weight}kg)<br>
+                        📅 <strong>Date:</strong> ${req.date}<br>
+                        💳 <strong>Payment:</strong> ${req.paymentMethod}
+                    </div>
+                `;
+                requestList.appendChild(item);
+            });
+            return;
+          }
+        }
+      } catch (err) {
+        console.error("Failed to fetch from server", err);
+      }
+
+      // Fallback if empty or failed
+      requestList.innerHTML = '<p style="text-align: center; color: var(--text-muted);">No recent requests found</p>';
+    }
+
+    function login() {
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value.trim();
+
+      if (email === "admin@gmail.com" && password === "admin123") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+        loadRequests();
+      } else {
+        document.getElementById("error").innerText = "Invalid email or password";
+      }
+    }
+
+    async function assignPickup() {
+      const area = document.getElementById("area").value;
+      const truck = document.getElementById("truck").value;
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+
+      if (!truck || !date || !time) {
+        const res = document.getElementById("result");
+        res.className = "error";
+        res.style.display = "block";
+        res.innerHTML = "Please fill all fields.";
+        return;
+      }
+
+      const schedule = { area, truck, date, time };
+
+      try {
+        const apiUrl = "http://" + window.location.hostname + ":5000/api/schedule";
+        const response = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(schedule)
+        });
+
+        if (response.ok) {
+          const res = document.getElementById("result");
+          res.className = "success";
+          res.style.display = "block";
+          res.innerHTML = "✅ Pickup assigned successfully for " + area;
+          localStorage.setItem("schedule_" + area, JSON.stringify(schedule));
+        }
+      } catch (err) {
+        localStorage.setItem("schedule_" + area, JSON.stringify(schedule));
+        const res = document.getElementById("result");
+        res.className = "success";
+        res.style.display = "block";
+        res.innerHTML = "✅ Pickup assigned successfully (Local Only)";
+      }
+    }
+
+    async function clearSchedule() {
+      const area = document.getElementById("area").value;
+      try {
+        const apiUrl = "http://" + window.location.hostname + ":5000/api/schedule/" + encodeURIComponent(area);
+        const response = await fetch(apiUrl, { method: "DELETE" });
+        if (response.ok) {
+          localStorage.removeItem("schedule_" + area);
+          const res = document.getElementById("result");
+          res.className = "info";
+          res.style.display = "block";
+          res.innerHTML = "🗑️ Old schedule cleared for " + area;
+        }
+      } catch (err) {
+        localStorage.removeItem("schedule_" + area);
+      }
+    }
+
+    function logout() {
+      document.getElementById("dashboard").style.display = "none";
+      document.getElementById("login").style.display = "flex";
+    }
+  </script>
+</body>
+
+</html>

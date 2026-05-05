@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Pickup Request - WasteWise</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <style>
+        :root {
+            --primary: #10b981;
+            /* Emerald green */
+            --primary-dark: #059669;
+            --bg-color: #f8fafc;
+            /* Slate 50 */
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #e0f2fe 0%, #f8fafc 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .dashboard-link {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .dashboard-link:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .header-icon {
+            background: linear-gradient(135deg, var(--primary), #34d399);
+            color: white;
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .header-icon span {
+            font-size: 36px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper span {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 20px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 14px 14px 44px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #1e293b;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .price-display {
+            background: #f0fdf4;
+            border: 1px solid var(--primary);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .price-display h3 {
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .price-display p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 32px 0;
+            position: relative;
+        }
+
+        .divider::after {
+            content: "Recent Requests";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--card-bg);
+            padding: 0 16px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        li {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: transform 0.2s ease;
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        li:hover {
+            transform: translateX(4px);
+            border-color: #cbd5e1;
+        }
+
+        .request-icon {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+        }
+
+        .request-icon.Household {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .request-icon.Recyclable {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .request-icon.Hazardous {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .request-details {
+            flex: 1;
+        }
+
+        .request-details h4 {
+            color: #1e293b;
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+
+        .request-details p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .request-details p span {
+            font-size: 14px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                height: auto;
+                overflow-y: auto;
+            }
+
+            .container {
+                margin-top: 60px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <a href="afterlogin.html" class="dashboard-link">
+        <span class="material-symbols-outlined">arrow_back</span>
+        Back to Dashboard
+    </a>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">
+                <span class="material-symbols-outlined">assignment_add</span>
+            </div>
+            <h2>Schedule a Pickup</h2>
+            <p class="subtitle">Submit a request to safely dispose of your waste.</p>
+        </div>
+
+        <form id="pickupForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined">person</span>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <input type="text" id="address" placeholder="123 Green Street, City" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Area</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined">map</span>
+                    <select id="area" required>
+                        <option value="" disabled selected>-- Select Area --</option>
+                        <option value="Doddanagamangala">Doddanagamangala</option>
+                        <option value="Hosa road">Hosa road</option>
+                        <option value="Ecity Phase 1">Ecity Phase 1</option>
+                        <option value="Ecity Phase 2">Ecity Phase 2</option>
+                        <option value="Chikkanagamangala">Chikkanagamangala</option>
+                        <option value="Thogur">Thogur</option>
+                        <option value="Neeladri">Neeladri</option>
+                        <option value="Lavakusha">Lavakusha</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Type of Waste</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined">category</span>
+                    <select id="wasteType" required>
+                        <option value="Household">Household Waste</option>
+                        <option value="Recyclable">Recyclables (Paper, Plastic, Glass)</option>
+                        <option value="Hazardous">Hazardous (Batteries, Chemicals)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Waste Weight (kg)</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined">scale</span>
+                    <input type="number" id="weight" placeholder="Approx. weight in kg" min="1" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Pickup Date</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                    <input type="date" id="date" required>
+                </div>
+            </div>
+
+            <button type="button" id="calcBtn" style="background: var(--secondary, #3b82f6); margin-bottom: 20px;">
+                <span class="material-symbols-outlined">calculate</span>
+                Calculate Price
+            </button>
+
+            <div id="priceDisplay" class="price-display">
+                <p>Estimated Cost</p>
+                <h3 id="estimatedPrice">₹0</h3>
+                <p id="rateInfo">Based on rate of ₹5/kg</p>
+            </div>
+
+            <div id="paymentSection" style="display: none;">
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="input-wrapper">
+                        <span class="material-symbols-outlined">payments</span>
+                        <select id="paymentMethod" required>
+                            <option value="" disabled selected>-- Select Payment Method --</option>
+                            <option value="Online">Pay Online</option>
+                            <option value="On Pickup">Pay on Pickup</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    <span class="material-symbols-outlined">send</span>
+                    Submit Request
+                </button>
+            </div>
+        </form>
+
+        <div class="divider"></div>
+
+        <ul id="requestList">
+            <!-- Requests will be injected here -->
+        </ul>
+    </div>
+
+    <script>
+        const calcBtn = document.getElementById("calcBtn");
+        const priceDisplay = document.getElementById("priceDisplay");
+        const estimatedPriceText = document.getElementById("estimatedPrice");
+        const rateInfoText = document.getElementById("rateInfo");
+        const paymentSection = document.getElementById("paymentSection");
+        const pickupForm = document.getElementById("pickupForm");
+
+        let currentPrice = 0;
+
+        calcBtn.addEventListener("click", () => {
+            const weight = document.getElementById("weight").value;
+            const wasteType = document.getElementById("wasteType").value;
+
+            if (!weight || weight < 1) {
+                alert("Please enter a valid weight.");
+                return;
+            }
+
+            let rate = 5;
+            if (wasteType === "Recyclable") rate = 2;
+            if (wasteType === "Hazardous") rate = 15;
+
+            currentPrice = weight * rate;
+            estimatedPriceText.innerText = "₹" + currentPrice;
+            rateInfoText.innerText = `Based on ${wasteType} rate of ₹${rate}/kg`;
+            
+            priceDisplay.style.display = "block";
+            paymentSection.style.display = "block";
+        });
+
+        pickupForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const address = document.getElementById("address").value;
+            const area = document.getElementById("area").value;
+            const wasteSelect = document.getElementById("wasteType");
+            const wasteTypeVal = wasteSelect.value;
+            const wasteTypeText = wasteSelect.options[wasteSelect.selectedIndex].text;
+            const date = document.getElementById("date").value;
+            const weight = document.getElementById("weight").value;
+            const paymentMethod = document.getElementById("paymentMethod").value;
+
+            // Formatting the date nicely
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+
+            const requestData = {
+                name,
+                address,
+                area,
+                wasteType: wasteTypeText,
+                date: formattedDate,
+                weight: parseFloat(weight),
+                price: currentPrice,
+                paymentMethod
+            };
+
+            try {
+                const res = await fetch("http://" + window.location.hostname + ":5000/api/pickup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(requestData)
+                });
+                
+                const result = await res.json();
+                if (result.success) {
+                    // Save to localStorage as well for redundancy
+                    localStorage.setItem("latestRequest", JSON.stringify(requestData));
+                    addRequestToList(requestData);
+                    pickupForm.reset();
+                    priceDisplay.style.display = "none";
+                    paymentSection.style.display = "none";
+                    alert("Pickup request submitted successfully!");
+                }
+            } catch (err) {
+                console.error("Server error:", err);
+                // Fallback to local only if server is down
+                localStorage.setItem("latestRequest", JSON.stringify(requestData));
+                addRequestToList(requestData);
+                alert("Request saved locally (Server is down).");
+            }
+        });
+
+        function addRequestToList(req) {
+            const li = document.createElement("li");
+            
+            let iconName = 'delete';
+            if (req.wasteType.includes('Household')) iconName = 'home';
+            if (req.wasteType.includes('Recyclable')) iconName = 'recycling';
+            if (req.wasteType.includes('Hazardous')) iconName = 'warning';
+
+            const wasteClass = req.wasteType.includes('Household') ? 'Household' : 
+                               req.wasteType.includes('Recyclable') ? 'Recyclable' : 'Hazardous';
+
+            li.innerHTML = `
+                <div class="request-icon ${wasteClass}">
+                    <span class="material-symbols-outlined">${iconName}</span>
+                </div>
+                <div class="request-details">
+                    <h4>${req.wasteType} Pickup (${req.weight}kg)</h4>
+                    <p><span class="material-symbols-outlined">person</span> ${req.name}</p>
+                    <p><span class="material-symbols-outlined">location_on</span> ${req.address} (${req.area})</p>
+                    <p><span class="material-symbols-outlined">event</span> ${req.date}</p>
+                    <p><span class="material-symbols-outlined">payments</span> ₹${req.price} - ${req.paymentMethod}</p>
+                </div>
+            `;
+
+            const list = document.getElementById("requestList");
+            list.insertBefore(li, list.firstChild);
+        }
+        
+        // Load initial requests from server/local if needed
+        window.addEventListener('load', async () => {
+            const data = localStorage.getItem("latestRequest");
+            if (data) {
+                addRequestToList(JSON.parse(data));
+            }
+        });
+    </script>
+
+</body>
+
+</html>

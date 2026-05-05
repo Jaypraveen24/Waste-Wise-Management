@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truck Pickup Schedule - WasteWise</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+  <style>
+    :root {
+      --primary: #10b981; /* Emerald green */
+      --primary-dark: #059669;
+      --bg-color: #f8fafc; /* Slate 50 */
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top right, #e0f2fe 0%, #f8fafc 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .dashboard-link {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      transition: all 0.2s ease;
+    }
+
+    .dashboard-link:hover {
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .header-icon {
+      background: linear-gradient(135deg, var(--primary), #34d399);
+      color: white;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px auto;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .header-icon span {
+      font-size: 36px;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 20px;
+      pointer-events: none;
+    }
+
+    select {
+      width: 100%;
+      padding: 14px 14px 14px 44px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #1e293b;
+      transition: all 0.2s ease;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+    }
+
+    /* Custom select arrow */
+    .input-wrapper::after {
+      content: "expand_more";
+      font-family: 'Material Symbols Outlined';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    select:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .result {
+      margin-top: 24px;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(10px);
+      display: none;
+    }
+
+    .result.show {
+      opacity: 1;
+      transform: translateY(0);
+      display: block;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .result-content {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 24px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .result-icon {
+      background: #dcfce7;
+      color: #15803d;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-text h4 {
+      color: #166534;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .result-text p {
+      color: #14532d;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .error-state {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        overflow-y: auto;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        min-height: min-content;
+      }
+      .nav-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 16px;
+      }
+      .menu-item {
+        flex: 1 1 45%;
+        justify-content: center;
+        padding: 10px;
+      }
+      .menu-item span.material-symbols-outlined {
+        display: none;
+      }
+      .content-wrapper {
+        height: auto;
+        overflow: visible;
+      }
+      .topbar {
+        padding: 0 20px;
+      }
+      .content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="afterlogin.html" class="dashboard-link">
+    <span class="material-symbols-outlined">arrow_back</span>
+    Back to Dashboard
+  </a>
+
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">
+        <span class="material-symbols-outlined">local_shipping</span>
+      </div>
+      <h2>Truck Pickup Schedule</h2>
+      <p class="subtitle">Find out when the waste collection truck will arrive in your area.</p>
+    </div>
+
+    <div class="form-group">
+      <label>Select Your Area</label>
+      <div class="input-wrapper">
+        <span class="material-symbols-outlined">map</span>
+        <select id="area">
+          <option value="">-- Choose an Area --</option>
+          <option value="Doddanagamangala">Doddanagamangala</option>
+          <option value="Hosa road">Hosa road</option>
+          <option value="Ecity Phase 1">Ecity Phase 1</option>
+          <option value="Ecity Phase 2">Ecity Phase 2</option>
+          <option value="Chikkanagamangala">Chikkanagamangala</option>
+          <option value="Thogur">Thogur</option>
+          <option value="Neeladri">Neeladri</option>
+          <option value="Lavakusha">Lavakusha</option>
+        </select>
+      </div>
+    </div>
+
+    <button onclick="showSchedule()">
+      <span class="material-symbols-outlined">search</span>
+      Check Schedule
+    </button>
+
+    <div class="result" id="resultContainer">
+      <!-- Result will be injected here -->
+    </div>
+  </div>
+
+  <script>
+    function showSchedule() {
+      const area = document.getElementById("area").value;
+      const resultContainer = document.getElementById("resultContainer");
+      
+      // Reset animation
+      resultContainer.classList.remove('show');
+      
+      // Small delay to allow CSS reflow for animation restart
+      setTimeout(() => {
+        if (!area) {
+          resultContainer.innerHTML = `
+            <div class="error-state">
+              <span class="material-symbols-outlined">error</span>
+              Please select a valid area.
+            </div>
+          `;
+        } else {
+          const scheduleData = localStorage.getItem("schedule_" + area);
+          
+          if (!scheduleData) {
+            resultContainer.innerHTML = `
+              <div class="error-state" style="background: #fffbeb; border-color: #fde68a; color: #b45309;">
+                <span class="material-symbols-outlined">info</span>
+                No truck has been assigned yet for ${area}.
+              </div>
+            `;
+          } else {
+            const data = JSON.parse(scheduleData);
+            resultContainer.innerHTML = `
+              <div class="result-content">
+                <div class="result-item">
+                  <div class="result-icon">
+                    <span class="material-symbols-outlined">directions_car</span>
+                  </div>
+                  <div class="result-text">
+                    <h4>Assigned Truck</h4>
+                    <p>${data.truck}</p>
+                  </div>
+                </div>
+                <div class="result-item">
+                  <div class="result-icon">
+                    <span class="material-symbols-outlined">schedule</span>
+                  </div>
+                  <div class="result-text">
+                    <h4>Scheduled Time</h4>
+                    <p>${data.date} at ${data.time}</p>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        }
+        
+        resultContainer.classList.add('show');
+      }, 50);
+    }
+  </script>
+
+</body>
+</html>
